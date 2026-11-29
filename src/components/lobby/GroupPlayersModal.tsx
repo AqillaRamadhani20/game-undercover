@@ -88,7 +88,7 @@ export const GroupPlayersModal: React.FC<GroupPlayersModalProps> = ({
     const nextAvatar = DEFAULT_AVATARS[(currentAvatarIdx + 1) % DEFAULT_AVATARS.length];
 
     const updated = [...profiles];
-    updated[index] = { ...updated[index], avatar: nextAvatar, avatarImage: undefined };
+    updated[index] = { ...updated[index], avatar: nextAvatar };
     onUpdateProfiles(updated);
   };
 
@@ -162,11 +162,11 @@ export const GroupPlayersModal: React.FC<GroupPlayersModalProps> = ({
         </div>
 
         {/* Player List */}
-        <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
+        <div className="space-y-2 max-h-[58vh] min-h-[360px] overflow-y-auto pr-1">
           {profiles.map((p, idx) => (
             <div
               key={p.id}
-              className="flex items-center justify-between p-2.5 rounded-xl bg-slate-800 border border-slate-700 shadow-sm"
+              className="flex items-center justify-between p-2.5 rounded-xl bg-slate-800/80 border border-slate-700/80 shadow-sm"
             >
               <div className="flex items-center gap-2.5 flex-1 min-w-0">
                 {/* Avatar / Photo Thumbnail */}
@@ -184,6 +184,22 @@ export const GroupPlayersModal: React.FC<GroupPlayersModalProps> = ({
                     )}
                   </button>
 
+                  {/* Remove photo badge if photo exists */}
+                  {p.avatarImage && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const updated = [...profiles];
+                        updated[idx] = { ...updated[idx], avatarImage: undefined };
+                        onUpdateProfiles(updated);
+                      }}
+                      className="absolute -top-1.5 -left-1.5 w-4 h-4 rounded-full bg-rose-600 hover:bg-rose-500 text-white flex items-center justify-center text-[9px] font-black shadow-xs z-10"
+                      title="Hapus foto profil"
+                    >
+                      ✕
+                    </button>
+                  )}
+
                   {/* Camera Upload Badge */}
                   <button
                     type="button"
@@ -195,18 +211,16 @@ export const GroupPlayersModal: React.FC<GroupPlayersModalProps> = ({
                   </button>
                 </div>
 
-                {/* Name Input (starts empty, placeholder: Pemain X) */}
+                {/* Name Input & Stats (Games Played & Score) */}
                 <div className="flex-1 min-w-0">
                   <input
                     type="text"
                     value={p.name}
                     onChange={(e) => {
                       const updated = [...profiles];
-                      // Clear custom photo if name is changed
                       updated[idx] = { 
                         ...updated[idx], 
-                        name: e.target.value, 
-                        avatarImage: undefined 
+                        name: e.target.value,
                       };
                       onUpdateProfiles(updated);
                     }}
@@ -218,6 +232,18 @@ export const GroupPlayersModal: React.FC<GroupPlayersModalProps> = ({
                         : 'focus:border-sky-400'
                     }`}
                   />
+
+                  {/* Player Stats: Games played & Points */}
+                  <div className="flex items-center gap-1.5 mt-0.5 text-[10px]">
+                    <span className="px-1.5 py-0.5 rounded bg-slate-700/60 text-slate-300 font-bold">
+                      {p.totalGames ?? 0} Game
+                    </span>
+                    <span className="text-slate-500">•</span>
+                    <span className="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 font-black font-heading">
+                      {p.totalScore ?? 0} pts
+                    </span>
+                  </div>
+
                   {p.name.trim() && profiles.some((other, oIdx) => oIdx !== idx && other.name.trim().toLowerCase() === p.name.trim().toLowerCase()) && (
                     <span className="text-[10px] text-rose-400 font-bold block mt-0.5">
                       ⚠️ Nama kembar!

@@ -656,7 +656,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         id: p.id,
         name: p.name,
         avatar: p.avatar,
-        avatarImage: undefined, // Clear foto profil on replay so it resets cleanly
+        avatarImage: p.avatarImage, // Keep foto profil on replay as requested
         score: p.score,
       }));
 

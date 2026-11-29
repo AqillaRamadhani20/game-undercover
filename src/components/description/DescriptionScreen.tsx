@@ -20,7 +20,8 @@ import {
   Pencil,
   Trash2,
   Crown,
-  Sparkles
+  Sparkles,
+  UserPlus
 } from 'lucide-react';
 import { InfiltratorHat } from '../common/UndercoverIcons';
 import { soundEffects, triggerHaptic } from '../../utils/audio';
@@ -58,7 +59,7 @@ const CIRCLE_COLORS = [
 export const DescriptionScreen: React.FC<DescriptionScreenProps> = ({
   round: _round,
   players,
-  profiles: _profiles = [],
+  profiles = [],
   speechOrderIds,
   undercoverCount: _undercoverCount,
   mrWhiteCount: _mrWhiteCount,
@@ -78,6 +79,7 @@ export const DescriptionScreen: React.FC<DescriptionScreenProps> = ({
   // Edit Player Name State
   const [editingPlayer, setEditingPlayer] = useState<{ id: string; name: string } | null>(null);
   const [editingNameInput, setEditingNameInput] = useState('');
+  const [descNewPlayerName, setDescNewPlayerName] = useState('');
 
   // Delete & Add Player Handlers
   const handleDeletePlayer = (playerId: string, playerName: string) => {
@@ -97,22 +99,24 @@ export const DescriptionScreen: React.FC<DescriptionScreenProps> = ({
     }
   };
 
-  const handleAddNewPlayer = () => {
-    const newName = window.prompt('Masukkan nama pemain baru:');
-    if (!newName || !newName.trim()) return;
+  const handleAddNewPlayerSubmit = () => {
+    const trimmed = descNewPlayerName.trim();
+    if (!trimmed) return;
 
     // Check duplicate
-    if (players.some(p => p.name.trim().toLowerCase() === newName.trim().toLowerCase())) {
-      alert(`Nama "${newName.trim()}" sudah digunakan! Gunakan nama berbeda.`);
+    if (players.some(p => p.name.trim().toLowerCase() === trimmed.toLowerCase())) {
+      setToastMessage(`Nama "${trimmed}" sudah digunakan! Gunakan nama berbeda.`);
+      setTimeout(() => setToastMessage(null), 2500);
       return;
     }
 
     soundEffects.playPop();
     triggerHaptic('medium');
     if (onAddPlayer) {
-      onAddPlayer(newName.trim());
-      setToastMessage(`Pemain ${newName.trim()} berhasil ditambahkan!`);
+      onAddPlayer(trimmed);
+      setToastMessage(`Pemain ${trimmed} berhasil ditambahkan!`);
       setTimeout(() => setToastMessage(null), 2500);
+      setDescNewPlayerName('');
     }
   };
 
@@ -653,113 +657,177 @@ export const DescriptionScreen: React.FC<DescriptionScreenProps> = ({
         </div>
       )}
 
-      {/* ================= SUB-MODAL 3: DAFTAR PEMAIN (IMAGE 6) ================= */}
+      {/* ================= SUB-MODAL 3: DAFTAR PEMAIN ================= */}
       {activeSubModal === 'PLAYERS' && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fade-in">
-          <div className="papan-glass-dark border border-white/20 rounded-3xl p-6 max-w-sm w-full space-y-4 animate-scale-up shadow-2xl">
-            {/* Header: Daftar pemain */}
-            <h3 className="text-2xl font-black text-white font-heading text-center tracking-wide">
-              Daftar pemain
-            </h3>
+          <div className="papan-glass-dark border border-white/20 rounded-3xl p-5 max-w-md w-full max-h-[92vh] flex flex-col space-y-3.5 animate-scale-up shadow-2xl">
+            {/* Header: Title & Close Button */}
+            <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
+              <div>
+                <h3 className="text-xl font-black text-white font-heading tracking-wide">
+                  Daftar Pemain
+                </h3>
+                <p className="text-[11px] text-slate-300 font-semibold">
+                  {players.length} Pemain Terdaftar
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveSubModal(null)}
+                className="w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center btn-tactile"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
 
-            {/* Top White Role Capsule: Civilian, Undercover, Mr. White + Pencil Button */}
-            <div className="bg-white rounded-full py-2 px-5 flex items-center justify-between shadow-lg max-w-[240px] mx-auto text-slate-900">
-              {/* Civilian: Blue silhouette */}
-              <div className="flex flex-col items-center">
-                <svg viewBox="0 0 24 24" className="w-5 h-5 fill-[#38BDF8]">
+            {/* Top Role Capsule: Civilian, Undercover, Mr. White + Pencil Button */}
+            <div className="bg-slate-900/90 border border-slate-700/80 rounded-2xl py-2 px-4 flex items-center justify-between shadow-sm text-slate-200">
+              {/* Civilian */}
+              <div className="flex items-center gap-1.5">
+                <svg viewBox="0 0 24 24" className="w-4 h-4 fill-[#38BDF8]">
                   <path d="M12 2C8.69 2 6 4.69 6 8c0 2.21 1.2 4.15 3 5.19V14c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-.81c1.8-1.04 3-2.98 3-5.19 0-3.31-2.69-6-6-6z" />
                   <path d="M4 22c0-3.31 3.58-6 8-6s8 2.69 8 6v1H4v-1z" />
                 </svg>
-                <span className="text-xs font-black text-slate-900 leading-tight mt-0.5">
-                  {aliveCivilianCount}
+                <span className="text-xs font-black font-heading text-sky-400">
+                  {aliveCivilianCount} Civilian
                 </span>
               </div>
 
-              {/* Undercover: Black infiltrator hat */}
-              <div className="flex flex-col items-center">
-                <InfiltratorHat isWhite={false} className="w-5 h-5" />
-                <span className="text-xs font-black text-slate-900 leading-tight mt-0.5">
-                  {aliveUndercoverCount}
+              <span className="text-slate-600">•</span>
+
+              {/* Undercover */}
+              <div className="flex items-center gap-1.5">
+                <InfiltratorHat isWhite={false} className="w-4 h-4" />
+                <span className="text-xs font-black font-heading text-rose-400">
+                  {aliveUndercoverCount} Undercover
                 </span>
               </div>
 
-              {/* Mr. White: White infiltrator hat */}
-              <div className="flex flex-col items-center">
-                <InfiltratorHat isWhite={true} className="w-5 h-5 filter drop-shadow-xs" />
-                <span className="text-xs font-black text-slate-900 leading-tight mt-0.5">
-                  {aliveMrWhiteCount}
+              <span className="text-slate-600">•</span>
+
+              {/* Mr. White */}
+              <div className="flex items-center gap-1.5">
+                <InfiltratorHat isWhite={true} className="w-4 h-4 filter drop-shadow-xs" />
+                <span className="text-xs font-black font-heading text-slate-200">
+                  {aliveMrWhiteCount} Mr. White
                 </span>
               </div>
 
-              {/* Pencil icon circle button */}
+              {/* Pencil info button */}
               <button
                 type="button"
                 onClick={() => {
                   soundEffects.playClick();
-                  setToastMessage(`Peran: ${aliveCivilianCount} Civilian, ${aliveUndercoverCount} Undercover, ${aliveMrWhiteCount} Mr. White`);
+                  setToastMessage(`Peran Aktif: ${aliveCivilianCount} Civilian, ${aliveUndercoverCount} Undercover, ${aliveMrWhiteCount} Mr. White`);
                   setTimeout(() => setToastMessage(null), 3000);
                 }}
                 title="Info Komposisi Peran"
-                className="w-7 h-7 rounded-full bg-slate-600 hover:bg-slate-500 text-white flex items-center justify-center shadow-xs btn-tactile"
+                className="w-6 h-6 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center shadow-xs btn-tactile ml-1"
               >
-                <Pencil className="w-3.5 h-3.5" />
+                <Pencil className="w-3 h-3" />
               </button>
             </div>
 
-            {/* "+ Tambahkan pemain" Row (Pink Circle Button + Text) */}
-            <button
-              type="button"
-              onClick={handleAddNewPlayer}
-              className="flex items-center gap-3 w-full px-2 py-1 hover:opacity-90 transition-opacity btn-tactile text-left"
-            >
-              <div className="w-9 h-9 rounded-full bg-[#FB7185] hover:bg-[#F43F5E] text-white flex items-center justify-center font-bold text-lg shadow-sm">
-                +
+            {/* Inline Add Player Bar */}
+            {onAddPlayer && (
+              <div className="flex items-center gap-2 pt-0.5">
+                <input
+                  type="text"
+                  placeholder="Tambah nama pemain baru..."
+                  value={descNewPlayerName}
+                  onChange={(e) => setDescNewPlayerName(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault();
+                      handleAddNewPlayerSubmit();
+                    }
+                  }}
+                  maxLength={16}
+                  className="flex-1 px-3.5 py-2 rounded-xl bg-slate-900/90 border border-slate-700/80 text-white placeholder-slate-500 text-xs font-bold font-heading focus:outline-none focus:border-emerald-400"
+                />
+                <button
+                  type="button"
+                  disabled={!descNewPlayerName.trim()}
+                  onClick={handleAddNewPlayerSubmit}
+                  className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 disabled:opacity-40 text-white text-xs font-black shadow-md flex items-center gap-1.5 shrink-0 font-heading btn-tactile"
+                >
+                  <UserPlus className="w-3.5 h-3.5" />
+                  <span>Tambah</span>
+                </button>
               </div>
-              <span className="text-white text-sm font-bold font-heading">
-                Tambahkan pemain
-              </span>
-            </button>
+            )}
 
-            {/* Player List Rows (Trash icon, Avatar, Green Pill Name, Score 0 PN) */}
-            <div className="space-y-3 max-h-64 overflow-y-auto pr-1">
+            {/* Player List Rows (Spacious max-h, fits 8-10 players without scrolling) */}
+            <div className="space-y-1.5 max-h-[58vh] min-h-[360px] overflow-y-auto pr-1">
               {players.map((p, idx) => {
                 const circleColor = CIRCLE_COLORS[idx % CIRCLE_COLORS.length];
                 const initial = (p.name.trim() || `P${idx + 1}`).charAt(0).toUpperCase();
-                const score = p.score ?? 0;
+                const prof = profiles.find(pr => pr.id === p.id || pr.name.trim().toLowerCase() === p.name.trim().toLowerCase()) || profiles[idx];
+                const score = p.score ?? prof?.totalScore ?? 0;
+                const totalGames = prof?.totalGames ?? 0;
 
                 return (
-                  <div key={p.id} className="flex items-center justify-between gap-3">
-                    {/* Trash Icon Button */}
-                    <button
-                      type="button"
-                      onClick={() => handleDeletePlayer(p.id, p.name)}
-                      title={`Hapus ${p.name}`}
-                      className="text-slate-400 hover:text-rose-400 p-1 btn-tactile transition-colors shrink-0"
-                    >
-                      <Trash2 className="w-5 h-5 stroke-[2]" />
-                    </button>
-
-                    {/* Circular Avatar with Initial Letter */}
-                    <div className={`w-10 h-10 rounded-full flex items-center justify-center text-white font-black text-sm font-heading shrink-0 shadow-md overflow-hidden ${circleColor}`}>
-                      {p.avatarImage ? (
-                        <img src={p.avatarImage} alt={p.name} className="w-full h-full object-cover" />
-                      ) : (
-                        initial
+                  <div
+                    key={p.id}
+                    className={`border rounded-2xl px-3 py-2 flex items-center justify-between gap-2.5 transition-colors ${
+                      !p.isAlive
+                        ? 'bg-slate-900/40 border-rose-950/40 opacity-60'
+                        : 'bg-slate-800/40 hover:bg-slate-800/70 border-slate-700/40'
+                    }`}
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                      {/* Trash Icon Button */}
+                      {players.length > 3 && (
+                        <button
+                          type="button"
+                          onClick={() => handleDeletePlayer(p.id, p.name)}
+                          title={`Hapus ${p.name}`}
+                          className="text-slate-400 hover:text-rose-400 p-0.5 btn-tactile transition-colors shrink-0"
+                        >
+                          <Trash2 className="w-4 h-4 stroke-[2]" />
+                        </button>
                       )}
+
+                      {/* Circular Avatar with Initial Letter / Photo */}
+                      <div className={`w-9 h-9 rounded-full ring-2 ring-white/10 shrink-0 overflow-hidden flex items-center justify-center text-white font-black text-xs font-heading shadow-md ${circleColor}`}>
+                        {p.avatarImage ? (
+                          <img src={p.avatarImage} alt={p.name} className="w-full h-full object-cover" />
+                        ) : (
+                          initial
+                        )}
+                      </div>
+
+                      {/* Player Name and Alive/Eliminated Status */}
+                      <div className="min-w-0 flex-1 flex items-center gap-1.5">
+                        <span className="font-bold text-xs font-heading text-white truncate">
+                          {p.name.trim() || `Pemain ${idx + 1}`}
+                        </span>
+                        {!p.isAlive && (
+                          <span className="px-1.5 py-0.2 rounded bg-rose-500/20 text-rose-300 text-[9px] font-bold border border-rose-500/30">
+                            Gugur
+                          </span>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setEditingPlayer({ id: p.id, name: p.name });
+                            setEditingNameInput(p.name);
+                          }}
+                          className="text-slate-400 hover:text-amber-400 p-0.5 ml-0.5 transition-colors"
+                          title="Ubah Nama"
+                        >
+                          <Pencil className="w-3 h-3" />
+                        </button>
+                      </div>
                     </div>
 
-                    {/* Green Rounded Pill with Player Name */}
-                    <div className="bg-[#4ADE80] text-white font-bold text-xs px-4 py-2 rounded-full flex-1 max-w-[170px] truncate text-left shadow-xs">
-                      {p.name.trim() || `Pemain ${idx + 1}`}
-                    </div>
-
-                    {/* Score on Right: Number and "PN" */}
-                    <div className="text-right shrink-0 min-w-[32px] font-heading">
-                      <span className="text-sm font-black text-white block leading-tight">
-                        {score}
+                    {/* Stats: Games & Points */}
+                    <div className="flex items-center gap-1.5 shrink-0 font-heading">
+                      <span className="px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 border border-slate-700/60 text-[10px] font-bold">
+                        {totalGames} Game
                       </span>
-                      <span className="text-[9px] font-bold text-slate-400 block leading-tight">
-                        PN
+                      <span className="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[11px] font-black">
+                        {score} pts
                       </span>
                     </div>
                   </div>
@@ -767,35 +835,40 @@ export const DescriptionScreen: React.FC<DescriptionScreenProps> = ({
               })}
             </div>
 
-            {/* Bottom Circular Cyan Check Button (Image 6) */}
-            <div className="pt-2 flex justify-center">
+            {/* Bottom Primary Close Button */}
+            <div className="pt-1">
               <button
                 type="button"
                 onClick={() => {
                   soundEffects.playPop();
                   setActiveSubModal(null);
                 }}
-                className="w-14 h-14 rounded-full bg-[#38BDF8] hover:bg-[#0EA5E9] text-white flex items-center justify-center shadow-xl border-2 border-white/20 btn-tactile"
-                aria-label="Tutup Daftar Pemain"
+                className="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs flex items-center justify-center gap-1.5 btn-tactile font-heading border border-slate-700/60"
               >
-                <Check className="w-8 h-8 stroke-[3]" />
+                <Check className="w-4 h-4 text-emerald-400 stroke-[2.5]" />
+                <span>Tutup</span>
               </button>
             </div>
           </div>
         </div>
       )}
 
-      {/* ================= SUB-MODAL: PAPAN PERINGKAT ================= */}
+      {/* ================= SUB-MODAL 4: PAPAN PERINGKAT ================= */}
       {activeSubModal === 'LEADERBOARD' && (() => {
-        const rankedPlayers = [...players].sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
+        const rankedPlayers = [...players].map((p, idx) => {
+          const prof = profiles.find(pr => pr.id === p.id || pr.name.trim().toLowerCase() === p.name.trim().toLowerCase()) || profiles[idx];
+          const score = (prof?.totalScore !== undefined && prof.totalScore > 0) ? prof.totalScore : (p.score ?? 0);
+          const totalGames = prof?.totalGames ?? 0;
+          return { ...p, score, totalGames };
+        }).sort((a, b) => b.score - a.score);
 
         return (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fade-in">
-            <div className="papan-glass-dark border border-white/20 rounded-3xl p-6 max-w-sm w-full space-y-4 animate-scale-up shadow-2xl">
-              <div className="flex items-center justify-between pb-3 border-b border-white/10">
+            <div className="papan-glass-dark border border-white/20 rounded-3xl p-5 max-w-md w-full max-h-[92vh] flex flex-col space-y-3.5 animate-scale-up shadow-2xl">
+              <div className="flex items-center justify-between pb-2.5 border-b border-white/10">
                 <div className="flex items-center gap-2.5">
                   <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-amber-500/25 to-yellow-400/20 text-amber-400 border border-amber-400/40 flex items-center justify-center shrink-0 shadow-md">
-                    <Crown className="w-6 h-6 fill-amber-400/30 text-amber-300" />
+                    <Crown className="w-5 h-5 fill-amber-400/30 text-amber-300" />
                   </div>
                   <div>
                     <h3 className="text-base font-black text-white font-heading flex items-center gap-1.5">
@@ -803,7 +876,7 @@ export const DescriptionScreen: React.FC<DescriptionScreenProps> = ({
                       <Sparkles className="w-3.5 h-3.5 text-amber-400" />
                     </h3>
                     <p className="text-[11px] text-slate-300">
-                      Peringkat Mahkota & Skor
+                      Peringkat Mahkota & Skor Total
                     </p>
                   </div>
                 </div>
@@ -812,28 +885,30 @@ export const DescriptionScreen: React.FC<DescriptionScreenProps> = ({
                   onClick={() => setActiveSubModal(null)}
                   className="w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center btn-tactile"
                 >
-                  <X className="w-5 h-5" />
+                  <X className="w-4 h-4" />
                 </button>
               </div>
 
-              <div className="space-y-2.5 max-h-80 overflow-y-auto pr-1">
+              {/* Leaderboard Rows: fits 8-10 players without scrolling */}
+              <div className="space-y-1.5 max-h-[58vh] min-h-[380px] overflow-y-auto pr-1">
                 {rankedPlayers.map((p, idx) => {
                   const rank = idx + 1;
+
                   return (
                     <div
                       key={p.id}
-                      className={`relative flex items-center justify-between p-3 rounded-2xl border transition-all ${
+                      className={`relative flex items-center justify-between px-3 py-2.5 rounded-2xl border transition-all ${
                         rank === 1
                           ? 'papan-glass border-amber-400/80 bg-amber-500/10 shadow-[0_4px_20px_rgba(245,158,11,0.2)]'
                           : rank === 2
                           ? 'papan-glass border-slate-300/50 bg-slate-300/10 shadow-sm'
                           : rank === 3
                           ? 'papan-glass border-amber-700/50 bg-amber-800/10 shadow-sm'
-                          : 'papan-glass border-white/5'
+                          : 'papan-glass border-white/5 bg-slate-850/40'
                       }`}
                     >
-                      <div className="flex items-center gap-3 min-w-0">
-                        <div className="shrink-0 flex items-center justify-center w-8">
+                      <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                        <div className="shrink-0 flex items-center justify-center w-7">
                           {rank === 1 ? (
                             <div className="flex flex-col items-center">
                               <Crown className="w-5 h-5 text-amber-300 fill-amber-400 drop-shadow-[0_0_8px_rgba(251,191,36,0.8)]" />
@@ -856,7 +931,7 @@ export const DescriptionScreen: React.FC<DescriptionScreenProps> = ({
                           )}
                         </div>
 
-                        <div className="w-10 h-10 rounded-full overflow-hidden bg-slate-800 flex items-center justify-center text-sm font-bold shadow-md shrink-0">
+                        <div className="w-9 h-9 rounded-full ring-2 ring-white/10 shrink-0 overflow-hidden bg-slate-800 flex items-center justify-center text-xs font-bold shadow-md">
                           {p.avatarImage ? (
                             <img src={p.avatarImage} alt={p.name} className="w-full h-full object-cover" />
                           ) : (
@@ -868,20 +943,24 @@ export const DescriptionScreen: React.FC<DescriptionScreenProps> = ({
                           )}
                         </div>
 
-                        <div className="min-w-0">
+                        <div className="min-w-0 flex-1">
                           <p className="text-xs font-black text-white font-heading truncate">
                             {p.name.trim() || `Pemain ${rank}`}
                           </p>
                         </div>
                       </div>
 
-                      <div className="text-right shrink-0 pl-2 font-heading">
-                        <span className={`text-lg font-black ${
-                          rank === 1 ? 'text-amber-400' : rank === 2 ? 'text-slate-200' : rank === 3 ? 'text-amber-500' : 'text-slate-300'
-                        }`}>
-                          {p.score ?? 0}
+                      <div className="flex items-center gap-1.5 shrink-0 font-heading">
+                        <span className="px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 border border-slate-700/60 text-[10px] font-bold">
+                          {p.totalGames} Game
                         </span>
-                        <span className="text-[10px] font-bold text-slate-400 ml-1">pts</span>
+                        <span className={`px-2 py-0.5 rounded-md border text-[11px] font-black ${
+                          rank === 1 
+                            ? 'bg-amber-400/20 text-amber-300 border-amber-400/40' 
+                            : 'bg-slate-800 text-amber-400 border-amber-500/20'
+                        }`}>
+                          {p.score ?? 0} pts
+                        </span>
                       </div>
                     </div>
                   );
@@ -891,7 +970,7 @@ export const DescriptionScreen: React.FC<DescriptionScreenProps> = ({
               <button
                 type="button"
                 onClick={() => setActiveSubModal(null)}
-                className="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold btn-tactile"
+                className="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold btn-tactile border border-slate-700/60 font-heading"
               >
                 Tutup
               </button>

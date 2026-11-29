@@ -70,11 +70,11 @@ export function App() {
     }
   };
 
-  // Update a player's name by ID and keep profiles in sync (clears avatarImage when name changes)
+  // Update a player's name by ID and keep profiles in sync (preserves avatarImage)
   const handleUpdatePlayerNameById = (playerId: string, name: string) => {
     dispatch({ type: 'UPDATE_PLAYER_NAME_BY_ID', playerId, name });
     setProfiles(prev => {
-      const updated = prev.map(p => (p.id === playerId ? { ...p, name, avatarImage: undefined } : p));
+      const updated = prev.map(p => (p.id === playerId ? { ...p, name } : p));
       savePlayerProfiles(updated);
       return updated;
     });
@@ -193,6 +193,25 @@ export function App() {
               }
             }}
             onRerollWords={() => dispatch({ type: 'REROLL_WORDS' })}
+            onAddPlayer={(name) => {
+              const newId = `p-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`;
+              dispatch({ type: 'ADD_PLAYER_IN_GAME', name, newId });
+              setProfiles(prev => {
+                const updated = [
+                  ...prev,
+                  {
+                    id: newId,
+                    name: name.trim(),
+                    avatar: '👤',
+                    totalGames: 0,
+                    totalWins: 0,
+                    totalScore: 0,
+                  },
+                ];
+                savePlayerProfiles(updated);
+                return updated;
+              });
+            }}
             onClaimCard={(cardIndex, playerName, avatar, avatarImage, playerId, score) => {
               dispatch({
                 type: 'CLAIM_CARD_AND_NEXT',
@@ -212,12 +231,13 @@ export function App() {
                   targetIdx = currentTurnIndex;
                 }
                 if (targetIdx >= 0) {
+                  const finalPhoto = avatarImage !== undefined ? avatarImage : updated[targetIdx].avatarImage;
                   updated[targetIdx] = {
                     ...updated[targetIdx],
                     id: playerId || updated[targetIdx].id,
                     name: playerName,
                     avatar: avatar || updated[targetIdx].avatar,
-                    avatarImage: avatarImage, // Strictly assign avatarImage (clearing photo if undefined)
+                    avatarImage: finalPhoto,
                   };
                 }
                 savePlayerProfiles(updated);
@@ -317,14 +337,7 @@ export function App() {
             players={state.players}
             activeWordPair={state.activeWordPair}
             roundScoreDeltas={state.roundScoreDeltas}
-            onReplayGame={() => {
-              dispatch({ type: 'REPLAY_GAME' });
-              setProfiles(prev => {
-                const cleared = prev.map(p => ({ ...p, avatarImage: undefined }));
-                savePlayerProfiles(cleared);
-                return cleared;
-              });
-            }}
+            onReplayGame={() => dispatch({ type: 'REPLAY_GAME' })}
             onResetToLobby={() => dispatch({ type: 'RESET_TO_LOBBY' })}
           />
         )}

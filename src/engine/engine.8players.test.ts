@@ -241,12 +241,11 @@ console.log(`  👥 Preserved player names for replay: ${preservedNames.join(', 
 assert(preservedNames.includes('Fatih'), 'Fatih preserved');
 assert(preservedNames.includes('Aqil'), 'Aqil preserved');
 
-// Verify avatar images are cleared on replay
-replay8State.players.forEach(p => {
-  assertStrictEqual(p.avatarImage, undefined, `Avatar image cleared for ${p.name}`);
-});
+// Verify avatar images are preserved on replay (as per user requirement)
+const fatihPlayer = replay8State.players.find(p => p.name === 'Fatih');
+assertStrictEqual(fatihPlayer?.avatarImage, 'data:image/png;base64,sampleFatihPhotoData', 'Avatar image preserved for Fatih');
 
-console.log('✅ PASSED: Replay "Main Lagi" mode correctly preserves 8 player names and sets isReplay: true!');
+console.log('✅ PASSED: Replay "Main Lagi" mode correctly preserves 8 player names & avatars and sets isReplay: true!');
 
 console.log('\n=====================================================');
 console.log('🎉 ALL 8-PLAYER TEST SUITES PASSED FLAWLESSLY! (8/8)');
