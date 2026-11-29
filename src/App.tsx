@@ -1,4 +1,4 @@
-import { useReducer, useState, useEffect } from 'react';
+import { useReducer, useState, useEffect, useRef } from 'react';
 import {
   gameReducer,
   INITIAL_STATE,
@@ -10,7 +10,8 @@ import {
   updateCumulativeScores,
   resetCumulativeScores,
   loadSavedConfig,
-  saveConfig
+  saveConfig,
+  DEFAULT_AVATARS
 } from './utils/storage';
 import { calculateDefaultRoleCounts } from './engine/roleDistributor';
 import { getStoredPersonalWords, savePersonalWords } from './data/wordPairs';
@@ -92,14 +93,43 @@ export function App() {
     setProfiles(resetList);
   };
 
-  // On Game Over, update cumulative player scores automatically
+  // Shared helper to add a player mid-game and keep profiles + config synced
+  const handleAddPlayerInGame = (name: string) => {
+    const trimmed = name.trim();
+    if (!trimmed) return;
+    const newId = `p-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`;
+    dispatch({ type: 'ADD_PLAYER_IN_GAME', name: trimmed, newId });
+    const nextAvatar = DEFAULT_AVATARS[profiles.length % DEFAULT_AVATARS.length] || '👤';
+    const updated: PlayerProfile[] = [
+      ...profiles,
+      {
+        id: newId,
+        name: trimmed,
+        avatar: nextAvatar,
+        totalGames: 0,
+        totalWins: 0,
+        totalScore: 0,
+      },
+    ];
+    handleUpdateProfiles(updated);
+  };
+
+  // Track which Game Over instance has already been scored (prevents StrictMode double-counting)
+  const lastScoredSignatureRef = useRef<string | null>(null);
+
+  // On Game Over, update cumulative player scores once per completed game
   useEffect(() => {
     if (state.phase === 'GAME_OVER' && state.winner) {
-      setProfiles(prevProfiles =>
-        updateCumulativeScores(prevProfiles, state.roundScoreDeltas, state.winner)
-      );
+      const signature = `${state.usedWordPairIds.join(',')}|r${state.round}|${state.winner}`;
+      if (lastScoredSignatureRef.current === signature) return;
+      lastScoredSignatureRef.current = signature;
+
+      const updated = updateCumulativeScores(profiles, state.roundScoreDeltas, state.winner);
+      setProfiles(updated);
+    } else if (state.phase === 'WORD_REVEAL' && state.round === 1) {
+      lastScoredSignatureRef.current = null;
     }
-  }, [state.phase, state.winner, state.roundScoreDeltas]);
+  }, [state.phase, state.winner, state.roundScoreDeltas, state.round, state.usedWordPairIds, profiles]);
 
 
 
@@ -193,25 +223,7 @@ export function App() {
               }
             }}
             onRerollWords={() => dispatch({ type: 'REROLL_WORDS' })}
-            onAddPlayer={(name) => {
-              const newId = `p-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`;
-              dispatch({ type: 'ADD_PLAYER_IN_GAME', name, newId });
-              setProfiles(prev => {
-                const updated = [
-                  ...prev,
-                  {
-                    id: newId,
-                    name: name.trim(),
-                    avatar: '👤',
-                    totalGames: 0,
-                    totalWins: 0,
-                    totalScore: 0,
-                  },
-                ];
-                savePlayerProfiles(updated);
-                return updated;
-              });
-            }}
+            onAddPlayer={handleAddPlayerInGame}
             onClaimCard={(cardIndex, playerName, avatar, avatarImage, playerId, score) => {
               dispatch({
                 type: 'CLAIM_CARD_AND_NEXT',
@@ -225,19 +237,18 @@ export function App() {
               const currentTurnIndex = state.revealIndex;
               setProfiles(prev => {
                 const updated = [...prev];
-                // Check if this player corresponds to an existing profile by ID, or by current turn index
+                // Match strictly by ID first; fallback to current turn index only for an unbound slot
                 let targetIdx = playerId ? updated.findIndex(p => p.id === playerId) : -1;
                 if (targetIdx === -1 && currentTurnIndex < updated.length) {
                   targetIdx = currentTurnIndex;
                 }
                 if (targetIdx >= 0) {
-                  const finalPhoto = avatarImage !== undefined ? avatarImage : updated[targetIdx].avatarImage;
                   updated[targetIdx] = {
                     ...updated[targetIdx],
                     id: playerId || updated[targetIdx].id,
                     name: playerName,
                     avatar: avatar || updated[targetIdx].avatar,
-                    avatarImage: finalPhoto,
+                    avatarImage,
                   };
                 }
                 savePlayerProfiles(updated);
@@ -263,31 +274,9 @@ export function App() {
             onUpdatePlayerNameById={handleUpdatePlayerNameById}
             onDeletePlayer={(playerId) => {
               dispatch({ type: 'REMOVE_PLAYER_IN_GAME', playerId });
-              setProfiles(prev => {
-                const updated = prev.filter(p => p.id !== playerId);
-                savePlayerProfiles(updated);
-                return updated;
-              });
+              handleUpdateProfiles(profiles.filter(p => p.id !== playerId));
             }}
-            onAddPlayer={(name) => {
-              const newId = `p-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`;
-              dispatch({ type: 'ADD_PLAYER_IN_GAME', name, newId });
-              setProfiles(prev => {
-                const updated = [
-                  ...prev,
-                  {
-                    id: newId,
-                    name: name.trim(),
-                    avatar: '👤',
-                    totalGames: 0,
-                    totalWins: 0,
-                    totalScore: 0,
-                  },
-                ];
-                savePlayerProfiles(updated);
-                return updated;
-              });
-            }}
+            onAddPlayer={handleAddPlayerInGame}
           />
         )}
 
@@ -348,8 +337,8 @@ export function App() {
         isOpen={state.phase === 'TIE_BREAKER'}
         tiedPlayerIds={state.tiedPlayerIds}
         players={state.players}
-        hasGoddess={false}
-        goddessPlayer={null}
+        hasGoddess={state.players.some(p => p.specialRole === 'GODDESS_OF_JUSTICE')}
+        goddessPlayer={state.players.find(p => p.specialRole === 'GODDESS_OF_JUSTICE') || null}
         onResolveTie={(mode, chosenPlayerId) =>
           dispatch({ type: 'RESOLVE_TIE_BREAKER', mode, chosenPlayerId })
         }

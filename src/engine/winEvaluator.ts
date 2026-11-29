@@ -26,22 +26,18 @@ export function evaluateWinCondition(params: {
     eliminatedPlayer &&
     eliminatedPlayer.role === 'MR_WHITE' &&
     mrWhiteGuess &&
-    civilianWord
+    civilianWord &&
+    checkMrWhiteGuess(mrWhiteGuess, civilianWord)
   ) {
-    const cleanGuess = mrWhiteGuess.trim().toLowerCase();
-    const cleanCivilian = civilianWord.trim().toLowerCase();
-    
-    if (cleanGuess === cleanCivilian) {
-      const deltas: Record<string, number> = {};
-      players.forEach(p => {
-        deltas[p.id] = p.role === 'MR_WHITE' ? 6 : 0;
-      });
-      return {
-        winner: 'MR_WHITE_WIN',
-        winReason: `Mr. White (${eliminatedPlayer.name}) berhasil menebak kata Civilian "${civilianWord}" secara tepat!`,
-        roundScoreDeltas: deltas,
-      };
-    }
+    const deltas: Record<string, number> = {};
+    players.forEach(p => {
+      deltas[p.id] = p.role === 'MR_WHITE' ? 6 : 0;
+    });
+    return {
+      winner: 'MR_WHITE_WIN',
+      winReason: `Mr. White (${eliminatedPlayer.name}) berhasil menebak kata Civilian "${civilianWord}" secara tepat!`,
+      roundScoreDeltas: deltas,
+    };
   }
 
   const alivePlayers = players.filter(p => p.isAlive);

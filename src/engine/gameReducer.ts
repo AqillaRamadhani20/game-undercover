@@ -323,6 +323,10 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         ...state,
         players: updatedPlayers,
         speechOrderIds: updatedSpeechOrder,
+        config: {
+          ...state.config,
+          playerCount: updatedPlayers.length,
+        },
         historyLog: [...state.historyLog, 'Pemain dihapus dari permainan.'],
       };
     }
@@ -346,6 +350,10 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         ...state,
         players: updatedPlayers,
         speechOrderIds: updatedSpeechOrder,
+        config: {
+          ...state.config,
+          playerCount: updatedPlayers.length,
+        },
         historyLog: [...state.historyLog, `Pemain baru (${name.trim()}) ditambahkan ke permainan.`],
       };
     }
