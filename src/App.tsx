@@ -193,6 +193,8 @@ export function App() {
             activeSpecialRoles={state.config.enabledSpecialRoles}
             savedProfiles={profiles}
             isReplay={state.isReplay ?? false}
+            replayPlayerId={state.revealOrderIds?.[state.revealIndex]}
+            replayOrderIds={state.revealOrderIds}
             partnerPlayer={
               state.players[state.revealIndex]?.loverPartnerId
                 ? state.players.find(p => p.id === state.players[state.revealIndex].loverPartnerId)

@@ -20,11 +20,13 @@ import {
   Pencil,
   Trash2,
   Crown,
-  Sparkles,
+
   UserPlus
 } from 'lucide-react';
 import { InfiltratorHat } from '../common/UndercoverIcons';
 import { soundEffects, triggerHaptic } from '../../utils/audio';
+import { Modal } from '../common/Modal';
+import { Leaderboard } from '../common/Leaderboard';
 
 interface DescriptionScreenProps {
   round: number;
@@ -758,7 +760,7 @@ export const DescriptionScreen: React.FC<DescriptionScreenProps> = ({
             )}
 
             {/* Player List Rows (Spacious max-h, fits 8-10 players without scrolling) */}
-            <div className="space-y-1.5 max-h-[58vh] min-h-[360px] overflow-y-auto pr-1">
+            <div className="space-y-2 max-h-[50vh] min-h-0 overflow-y-auto pr-1">
               {players.map((p, idx) => {
                 const circleColor = CIRCLE_COLORS[idx % CIRCLE_COLORS.length];
                 const initial = (p.name.trim() || `P${idx + 1}`).charAt(0).toUpperCase();
@@ -769,7 +771,7 @@ export const DescriptionScreen: React.FC<DescriptionScreenProps> = ({
                 return (
                   <div
                     key={p.id}
-                    className={`border rounded-2xl px-3 py-2 flex items-center justify-between gap-2.5 transition-colors ${
+                    className={`player-roster-row border rounded-2xl px-3 py-2 flex items-center justify-between gap-2.5 transition-colors ${
                       !p.isAlive
                         ? 'bg-slate-900/40 border-rose-950/40 opacity-60'
                         : 'bg-slate-800/40 hover:bg-slate-800/70 border-slate-700/40'
@@ -853,131 +855,9 @@ export const DescriptionScreen: React.FC<DescriptionScreenProps> = ({
         </div>
       )}
 
-      {/* ================= SUB-MODAL 4: PAPAN PERINGKAT ================= */}
-      {activeSubModal === 'LEADERBOARD' && (() => {
-        const rankedPlayers = [...players].map((p, idx) => {
-          const prof = profiles.find(pr => pr.id === p.id || pr.name.trim().toLowerCase() === p.name.trim().toLowerCase()) || profiles[idx];
-          const score = (prof?.totalScore !== undefined && prof.totalScore > 0) ? prof.totalScore : (p.score ?? 0);
-          const totalGames = prof?.totalGames ?? 0;
-          return { ...p, score, totalGames };
-        }).sort((a, b) => b.score - a.score);
-
-        return (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fade-in">
-            <div className="papan-glass-dark border border-white/20 rounded-3xl p-5 max-w-md w-full max-h-[92vh] flex flex-col space-y-3.5 animate-scale-up shadow-2xl">
-              <div className="flex items-center justify-between pb-2.5 border-b border-white/10">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-amber-500/25 to-yellow-400/20 text-amber-400 border border-amber-400/40 flex items-center justify-center shrink-0 shadow-md">
-                    <Crown className="w-5 h-5 fill-amber-400/30 text-amber-300" />
-                  </div>
-                  <div>
-                    <h3 className="text-base font-black text-white font-heading flex items-center gap-1.5">
-                      <span>Papan Peringkat</span>
-                      <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                    </h3>
-                    <p className="text-[11px] text-slate-300">
-                      Peringkat Mahkota & Skor Total
-                    </p>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setActiveSubModal(null)}
-                  className="w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center btn-tactile"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-
-              {/* Leaderboard Rows: fits 8-10 players without scrolling */}
-              <div className="space-y-1.5 max-h-[58vh] min-h-[380px] overflow-y-auto pr-1">
-                {rankedPlayers.map((p, idx) => {
-                  const rank = idx + 1;
-
-                  return (
-                    <div
-                      key={p.id}
-                      className={`relative flex items-center justify-between px-3 py-2.5 rounded-2xl border transition-all ${
-                        rank === 1
-                          ? 'papan-glass border-amber-400/80 bg-amber-500/10 shadow-[0_4px_20px_rgba(245,158,11,0.2)]'
-                          : rank === 2
-                          ? 'papan-glass border-slate-300/50 bg-slate-300/10 shadow-sm'
-                          : rank === 3
-                          ? 'papan-glass border-amber-700/50 bg-amber-800/10 shadow-sm'
-                          : 'papan-glass border-white/5 bg-slate-850/40'
-                      }`}
-                    >
-                      <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                        <div className="shrink-0 flex items-center justify-center w-7">
-                          {rank === 1 ? (
-                            <div className="flex flex-col items-center">
-                              <Crown className="w-5 h-5 text-amber-300 fill-amber-400 drop-shadow-[0_0_8px_rgba(251,191,36,0.8)]" />
-                              <span className="text-[10px] font-black text-amber-300 font-heading">#1</span>
-                            </div>
-                          ) : rank === 2 ? (
-                            <div className="flex flex-col items-center">
-                              <Crown className="w-4 h-4 text-slate-200 fill-slate-300/60" />
-                              <span className="text-[10px] font-black text-slate-200 font-heading">#2</span>
-                            </div>
-                          ) : rank === 3 ? (
-                            <div className="flex flex-col items-center">
-                              <Crown className="w-4 h-4 text-amber-600 fill-amber-700/60" />
-                              <span className="text-[10px] font-black text-amber-400 font-heading">#3</span>
-                            </div>
-                          ) : (
-                            <div className="w-6 h-6 rounded-full bg-slate-800 border border-slate-700 text-slate-400 flex items-center justify-center font-bold text-xs font-heading">
-                              #{rank}
-                            </div>
-                          )}
-                        </div>
-
-                        <div className="w-9 h-9 rounded-full ring-2 ring-white/10 shrink-0 overflow-hidden bg-slate-800 flex items-center justify-center text-xs font-bold shadow-md">
-                          {p.avatarImage ? (
-                            <img src={p.avatarImage} alt={p.name} className="w-full h-full object-cover" />
-                          ) : (
-                            <span className={`font-heading font-black ${
-                              rank === 1 ? 'text-amber-300' : rank === 2 ? 'text-slate-200' : rank === 3 ? 'text-amber-400' : 'text-white'
-                            }`}>
-                              {(p.name.trim() || `P${rank}`).charAt(0).toUpperCase()}
-                            </span>
-                          )}
-                        </div>
-
-                        <div className="min-w-0 flex-1">
-                          <p className="text-xs font-black text-white font-heading truncate">
-                            {p.name.trim() || `Pemain ${rank}`}
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="flex items-center gap-1.5 shrink-0 font-heading">
-                        <span className="px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 border border-slate-700/60 text-[10px] font-bold">
-                          {p.totalGames} Game
-                        </span>
-                        <span className={`px-2 py-0.5 rounded-md border text-[11px] font-black ${
-                          rank === 1 
-                            ? 'bg-amber-400/20 text-amber-300 border-amber-400/40' 
-                            : 'bg-slate-800 text-amber-400 border-amber-500/20'
-                        }`}>
-                          {p.score ?? 0} pts
-                        </span>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setActiveSubModal(null)}
-                className="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold btn-tactile border border-slate-700/60 font-heading"
-              >
-                Tutup
-              </button>
-            </div>
-          </div>
-        );
-      })()}
+      <Modal isOpen={activeSubModal === 'LEADERBOARD'} onClose={() => setActiveSubModal(null)} title="Peringkat pemain">
+        <Leaderboard players={players.map(p => { const profile = profiles.find(pr => pr.id === p.id); return { id: p.id, name: p.name, avatarImage: p.avatarImage || profile?.avatarImage, score: profile?.totalScore ?? p.score, games: profile?.totalGames, wins: profile?.totalWins }; })} />
+      </Modal>
 
       {/* ================= SUB-MODAL 4: PENGATURAN ================= */}
       {activeSubModal === 'SETTINGS' && (
@@ -1178,3 +1058,4 @@ export const DescriptionScreen: React.FC<DescriptionScreenProps> = ({
     </div>
   );
 };
+

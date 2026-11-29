@@ -1,8 +1,9 @@
 import React, { useEffect } from 'react';
 import confetti from 'canvas-confetti';
 import type { Player, WinFaction, ActiveWordPair } from '../../types/game';
-import { RotateCcw, Home, Trophy, Crown } from 'lucide-react';
+import { RotateCcw, Home, Trophy } from 'lucide-react';
 import { soundEffects, triggerHaptic } from '../../utils/audio';
+import { Leaderboard } from '../common/Leaderboard';
 
 interface GameOverScreenProps {
   winner: WinFaction | null;
@@ -84,15 +85,6 @@ export const GameOverScreen: React.FC<GameOverScreenProps> = ({
 
   const winnerInfo = getWinnerInfo();
 
-  // Sort players by total score descending to show final rankings
-  const rankedPlayers = [...players].sort((a, b) => {
-    const scoreA = (a.score || 0) + (roundScoreDeltas[a.id] || 0);
-    const scoreB = (b.score || 0) + (roundScoreDeltas[b.id] || 0);
-    if (scoreB !== scoreA) return scoreB - scoreA;
-    if (a.isAlive !== b.isAlive) return a.isAlive ? -1 : 1;
-    return a.name.localeCompare(b.name);
-  });
-
   return (
     <div className="min-h-screen undercover-solid-bg flex flex-col justify-between max-w-md mx-auto px-5 py-5 select-none relative z-10 pb-28">
       {/* Victory Banner (Frosted Glass Papan) */}
@@ -130,86 +122,7 @@ export const GameOverScreen: React.FC<GameOverScreenProps> = ({
         )}
       </div>
 
-      {/* Final Player Roster & Scores */}
-      <div className="space-y-3 my-2">
-        <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 px-1 font-heading">
-          Peringkat & Skor Akhir Pemain:
-        </h4>
-
-        <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
-          {rankedPlayers.map((p, idx) => {
-            const rank = idx + 1;
-            const delta = roundScoreDeltas[p.id] || 0;
-            return (
-              <div
-                key={p.id}
-                className={`p-3 rounded-2xl border flex items-center justify-between shadow-sm transition-all ${rank === 1
-                    ? 'papan-glass border-amber-400/50 shadow-sm'
-                    : rank === 2
-                      ? 'papan-glass border-slate-300/40'
-                      : rank === 3
-                        ? 'papan-glass border-amber-700/40'
-                        : 'papan-glass border-white/5'
-                  }`}
-              >
-                <div className="flex items-center gap-2.5">
-                  <div className="shrink-0 flex items-center justify-center w-7">
-                    {rank === 1 ? (
-                      <div className="flex flex-col items-center">
-                        <Crown className="w-4 h-4 text-amber-300 fill-amber-400 drop-shadow-[0_0_6px_rgba(251,191,36,0.8)]" />
-                        <span className="text-[10px] font-black text-amber-300 font-heading">#1</span>
-                      </div>
-                    ) : rank === 2 ? (
-                      <div className="flex flex-col items-center">
-                        <Crown className="w-3.5 h-3.5 text-slate-200 fill-slate-300/60" />
-                        <span className="text-[10px] font-black text-slate-200 font-heading">#2</span>
-                      </div>
-                    ) : rank === 3 ? (
-                      <div className="flex flex-col items-center">
-                        <Crown className="w-3.5 h-3.5 text-amber-600 fill-amber-700/60" />
-                        <span className="text-[10px] font-black text-amber-400 font-heading">#3</span>
-                      </div>
-                    ) : (
-                      <div className="w-6 h-6 rounded-full bg-slate-800 border border-slate-700 text-slate-400 flex items-center justify-center font-bold text-[11px] font-heading">
-                        #{rank}
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="w-9 h-9 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-lg overflow-hidden shrink-0">
-                    {p.avatarImage ? (
-                      <img src={p.avatarImage} alt={p.name} className="w-full h-full object-cover" />
-                    ) : (
-                      <span className="text-xs font-bold text-white">{(p.name.trim() || `P${rank}`).charAt(0).toUpperCase()}</span>
-                    )}
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold text-white flex items-center gap-1.5 font-heading">
-                      <span>{p.name.trim() || `Pemain ${rank}`}</span>
-                      {!p.isAlive && (
-                        <span className="text-[10px] text-slate-500 font-normal">(Gugur)</span>
-                      )}
-                    </p>
-                    <p className="text-[11px] text-slate-400 font-medium">
-                      {p.role === 'CIVILIAN' ? 'Civilian' : p.role === 'UNDERCOVER' ? 'Undercover' : 'Mr. White'}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="text-right font-heading">
-                  <span className={`text-xs font-black ${delta > 0 ? 'text-emerald-400' : 'text-slate-500'
-                    }`}>
-                    {delta > 0 ? `+${delta}` : '0'} pts
-                  </span>
-                  <p className="text-[10px] text-slate-400 font-normal">
-                    Total: {p.score + delta} pts
-                  </p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
+      <div className="my-4"><Leaderboard caption="Hasil permainan dan total poin" players={players.map(p => ({ id: p.id, name: p.name, avatarImage: p.avatarImage, score: p.score, delta: roundScoreDeltas[p.id] || 0, detail: (p.role === 'CIVILIAN' ? 'Civilian' : p.role === 'UNDERCOVER' ? 'Undercover' : 'Mr. White') + (p.isAlive ? ' · Bertahan' : ' · Gugur') }))} /></div>
 
       {/* Bottom Sticky Action Bar (Frosted Glass) */}
       <div className="fixed bottom-0 left-0 right-0 p-4 papan-glass-dark border-t border-white/10 z-30">

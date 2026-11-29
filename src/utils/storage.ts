@@ -19,7 +19,7 @@ export const DEFAULT_PLAYER_PROFILES: PlayerProfile[] = [
   { id: 'p-5', name: '', avatar: '🐯', totalGames: 0, totalWins: 0, totalScore: 0 },
 ];
 
-const DUMMY_NAMES = ['Budi', 'Siti', 'Andi', 'Rina', 'Doni'];
+
 
 export function loadSavedProfiles(): PlayerProfile[] {
   try {
@@ -38,7 +38,7 @@ export function loadSavedProfiles(): PlayerProfile[] {
         return {
           ...p,
           id: uniqueId,
-          name: DUMMY_NAMES.includes(p.name) ? '' : (p.name || ''),
+          name: p.name || '',
         };
       });
     }

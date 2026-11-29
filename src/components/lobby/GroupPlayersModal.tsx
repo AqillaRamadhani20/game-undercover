@@ -180,7 +180,7 @@ export const GroupPlayersModal: React.FC<GroupPlayersModalProps> = ({
                     {p.avatarImage ? (
                       <img src={p.avatarImage} alt={p.name} className="w-full h-full object-cover" />
                     ) : (
-                      p.avatar
+                      (p.name.trim().charAt(0).toUpperCase() || '?')
                     )}
                   </button>
 

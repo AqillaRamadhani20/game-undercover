@@ -95,6 +95,7 @@ export interface GameState {
   memeCursePlayerId: string | null;
   historyLog: string[];
   isReplay?: boolean;
+  revealOrderIds?: string[];
 }
 
 export interface PlayerProfile {

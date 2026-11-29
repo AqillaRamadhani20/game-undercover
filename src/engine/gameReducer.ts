@@ -125,7 +125,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       );
 
       const players = distributeRolesAndWords(
-        rawPlayers,
+        rawPlayers.map((p, i) => ({ ...p, id: `card-slot-${i}` })),
         config.undercoverCount,
         config.mrWhiteCount,
         civilianWord,
@@ -277,8 +277,12 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
 
     case 'CLAIM_CARD_AND_NEXT': {
       const { cardIndex, playerName, avatar, avatarImage, playerId, score } = action;
-      const updatedPlayers = [...state.players];
+      let updatedPlayers = [...state.players];
       if (updatedPlayers[cardIndex]) {
+        const oldSlotId = updatedPlayers[cardIndex].id;
+        if (playerId && playerId !== oldSlotId) {
+          updatedPlayers = updatedPlayers.map(p => p.loverPartnerId === oldSlotId ? { ...p, loverPartnerId: playerId } : p);
+        }
         updatedPlayers[cardIndex] = {
           ...updatedPlayers[cardIndex],
           name: playerName.trim() || updatedPlayers[cardIndex].name,
@@ -660,8 +664,9 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     }
 
     case 'REPLAY_GAME': {
-      const rawPlayers = state.players.map(p => ({
-        id: p.id,
+      const revealOrderIds = shuffleArray(state.players.map(p => p.id));
+      const rawPlayers = state.players.map((p, i) => ({
+        id: `card-slot-${i}`,
         name: p.name,
         avatar: p.avatar,
         avatarImage: p.avatarImage, // Keep foto profil on replay as requested
@@ -696,6 +701,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         },
         usedWordPairIds: [...state.usedWordPairIds, pair.id],
         isReplay: true,
+        revealOrderIds,
         historyLog: ['Game baru dimulai! Langsung buka kartu masing-masing tanpa perlu input ulang nama.'],
       };
     }
