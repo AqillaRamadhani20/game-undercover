@@ -2,7 +2,7 @@ import type { WordPair } from '../types/game';
 
 export const DEFAULT_WORD_PAIRS: WordPair[] = [
   // ==========================================
-  // 1. Makanan & Minuman (30 Pasang - 1 Kata)
+  // 1. Makanan & Minuman (45 Pasang)
   // ==========================================
   { id: 'wp-1', category: 'Makanan & Minuman', wordA: 'Kopi', wordB: 'Teh', hint: 'Minuman santai populer' },
   { id: 'wp-2', category: 'Makanan & Minuman', wordA: 'Bakso', wordB: 'Soto', hint: 'Kuliner kuah gurih' },
@@ -34,9 +34,25 @@ export const DEFAULT_WORD_PAIRS: WordPair[] = [
   { id: 'wp-28', category: 'Makanan & Minuman', wordA: 'Sate', wordB: 'Kebab', hint: 'Daging tusuk atau gulung panggangan' },
   { id: 'wp-29', category: 'Makanan & Minuman', wordA: 'Bubur', wordB: 'Lontong', hint: 'Olahan beras lembut berkuah' },
   { id: 'wp-30', category: 'Makanan & Minuman', wordA: 'Cincau', wordB: 'Agar', hint: 'Bahan puding atau penyejuk dahaga' },
+  // Tambahan Makanan & Minuman
+  { id: 'wp-157', category: 'Makanan & Minuman', wordA: 'Martabak', wordB: 'Terang Bulan', hint: 'Kue tebal isi manis atau gurih' },
+  { id: 'wp-158', category: 'Makanan & Minuman', wordA: 'Pempek', wordB: 'Otak-otak', hint: 'Olahan ikan berbumbu khas' },
+  { id: 'wp-159', category: 'Makanan & Minuman', wordA: 'Klepon', wordB: 'Onde-onde', hint: 'Kue bulat kenyal isi gula merah' },
+  { id: 'wp-160', category: 'Makanan & Minuman', wordA: 'Opor', wordB: 'Lodeh', hint: 'Masakan berkuah santan gurih' },
+  { id: 'wp-161', category: 'Makanan & Minuman', wordA: 'Nasi Uduk', wordB: 'Nasi Kuning', hint: 'Nasi gurih spesial acara pesta' },
+  { id: 'wp-162', category: 'Makanan & Minuman', wordA: 'Wedang Jahe', wordB: 'Bajigur', hint: 'Minuman hangat tradisional rempah' },
+  { id: 'wp-163', category: 'Makanan & Minuman', wordA: 'Gulali', wordB: 'Arum Manis', hint: 'Permen tradisional unik dari gula' },
+  { id: 'wp-164', category: 'Makanan & Minuman', wordA: 'Sosis', wordB: 'Nugget', hint: 'Olahan daging proses siap goreng' },
+  { id: 'wp-165', category: 'Makanan & Minuman', wordA: 'Bika Ambon', wordB: 'Lapis Legit', hint: 'Kue tradisional berlapis istimewa' },
+  { id: 'wp-166', category: 'Makanan & Minuman', wordA: 'Ketan', wordB: 'Jadah', hint: 'Olahan beras ketan lengket gurih' },
+  { id: 'wp-167', category: 'Makanan & Minuman', wordA: 'Es Krim', wordB: 'Gelato', hint: 'Dessert beku manis creamy' },
+  { id: 'wp-168', category: 'Makanan & Minuman', wordA: 'Pangsit', wordB: 'Dimsum', hint: 'Makanan kecil kulit tipis isi daging' },
+  { id: 'wp-169', category: 'Makanan & Minuman', wordA: 'Steak', wordB: 'Yakiniku', hint: 'Daging panggang potongan tebal' },
+  { id: 'wp-170', category: 'Makanan & Minuman', wordA: 'Jamu', wordB: 'Herbal', hint: 'Minuman kesehatan dari bahan alami' },
+  { id: 'wp-171', category: 'Makanan & Minuman', wordA: 'Geprek', wordB: 'Crispy', hint: 'Ayam goreng dengan tekstur renyah' },
 
   // ==========================================
-  // 2. Benda Sehari-hari (28 Pasang - 1 Kata)
+  // 2. Benda Sehari-hari (38 Pasang)
   // ==========================================
   { id: 'wp-31', category: 'Benda Sehari-hari', wordA: 'Sepatu', wordB: 'Sandal', hint: 'Alas kaki' },
   { id: 'wp-32', category: 'Benda Sehari-hari', wordA: 'Payung', wordB: 'Jas', hint: 'Pelindung tubuh saat keluar' },
@@ -66,9 +82,20 @@ export const DEFAULT_WORD_PAIRS: WordPair[] = [
   { id: 'wp-56', category: 'Benda Sehari-hari', wordA: 'Celana', wordB: 'Rok', hint: 'Pakaian bawahan' },
   { id: 'wp-57', category: 'Benda Sehari-hari', wordA: 'Penggaris', wordB: 'Meteran', hint: 'Alat ukur panjang' },
   { id: 'wp-58', category: 'Benda Sehari-hari', wordA: 'Penghapus', wordB: 'Tipex', hint: 'Penghilang coretan tulisan' },
+  // Tambahan Benda Sehari-hari
+  { id: 'wp-172', category: 'Benda Sehari-hari', wordA: 'Kipas', wordB: 'AC', hint: 'Pendingin dan penyejuk udara ruangan' },
+  { id: 'wp-173', category: 'Benda Sehari-hari', wordA: 'Kulkas', wordB: 'Freezer', hint: 'Penyimpan makanan berpendingin' },
+  { id: 'wp-174', category: 'Benda Sehari-hari', wordA: 'Setrika', wordB: 'Steamer', hint: 'Perata kerutan pakaian' },
+  { id: 'wp-175', category: 'Benda Sehari-hari', wordA: 'Spidol', wordB: 'Krayon', hint: 'Alat warna untuk menggambar' },
+  { id: 'wp-176', category: 'Benda Sehari-hari', wordA: 'Paku', wordB: 'Sekrup', hint: 'Pengikat material bangunan' },
+  { id: 'wp-177', category: 'Benda Sehari-hari', wordA: 'Karpet', wordB: 'Tikar', hint: 'Alas lantai tempat duduk' },
+  { id: 'wp-178', category: 'Benda Sehari-hari', wordA: 'Amplop', wordB: 'Map', hint: 'Pembungkus surat atau dokumen' },
+  { id: 'wp-179', category: 'Benda Sehari-hari', wordA: 'Kalender', wordB: 'Agenda', hint: 'Pencatat hari dan jadwal kegiatan' },
+  { id: 'wp-180', category: 'Benda Sehari-hari', wordA: 'Kompor', wordB: 'Tungku', hint: 'Alat memasak sumber panas api' },
+  { id: 'wp-181', category: 'Benda Sehari-hari', wordA: 'Blender', wordB: 'Mixer', hint: 'Alat dapur pengaduk dan pemotong' },
 
   // ==========================================
-  // 3. Hewan & Alam (26 Pasang - 1 Kata)
+  // 3. Hewan & Alam (36 Pasang)
   // ==========================================
   { id: 'wp-59', category: 'Hewan & Alam', wordA: 'Kucing', wordB: 'Anjing', hint: 'Hewan peliharaan favorit' },
   { id: 'wp-60', category: 'Hewan & Alam', wordA: 'Singa', wordB: 'Harimau', hint: 'Predator buas berkaki empat' },
@@ -81,7 +108,7 @@ export const DEFAULT_WORD_PAIRS: WordPair[] = [
   { id: 'wp-67', category: 'Hewan & Alam', wordA: 'Katak', wordB: 'Kodok', hint: 'Amfibi pelompat' },
   { id: 'wp-68', category: 'Hewan & Alam', wordA: 'Semut', wordB: 'Nyamuk', hint: 'Serangga kecil di sekitar kita' },
   { id: 'wp-69', category: 'Hewan & Alam', wordA: 'Gajah', wordB: 'Jerapah', hint: 'Hewan darat berukuran besar' },
-  { id: 'wp-70', category: 'Hewan & Alam', wordA: 'Kelinci', wordB: 'Kucing', hint: 'Hewan peliharaan lucu berbulu' },
+  { id: 'wp-70', category: 'Hewan & Alam', wordA: 'Kelinci', wordB: 'Hamster', hint: 'Hewan peliharaan berbulu kecil lucu' },
   { id: 'wp-71', category: 'Hewan & Alam', wordA: 'Mawar', wordB: 'Melati', hint: 'Bunga harum menawan' },
   { id: 'wp-72', category: 'Hewan & Alam', wordA: 'Hutan', wordB: 'Kebun', hint: 'Hamparan pepohonan rimbun' },
   { id: 'wp-73', category: 'Hewan & Alam', wordA: 'Gurun', wordB: 'Bukit', hint: 'Bentang alam gersang/bergelombang' },
@@ -96,9 +123,20 @@ export const DEFAULT_WORD_PAIRS: WordPair[] = [
   { id: 'wp-82', category: 'Hewan & Alam', wordA: 'Sapi', wordB: 'Kerbau', hint: 'Ternak besar penghasil susu/tenaga' },
   { id: 'wp-83', category: 'Hewan & Alam', wordA: 'Kelapa', wordB: 'Sawit', hint: 'Pohon palem kaya minyak' },
   { id: 'wp-84', category: 'Hewan & Alam', wordA: 'Laut', wordB: 'Samudra', hint: 'Perairan asin luas bumi' },
+  // Tambahan Hewan & Alam
+  { id: 'wp-182', category: 'Hewan & Alam', wordA: 'Kepiting', wordB: 'Udang', hint: 'Hewan laut berkulit keras enak dimakan' },
+  { id: 'wp-183', category: 'Hewan & Alam', wordA: 'Cumi', wordB: 'Gurita', hint: 'Hewan laut bertinta berkaki banyak' },
+  { id: 'wp-184', category: 'Hewan & Alam', wordA: 'Kelelawar', wordB: 'Burung Hantu', hint: 'Hewan malam dengan penglihatan tajam' },
+  { id: 'wp-185', category: 'Hewan & Alam', wordA: 'Rusa', wordB: 'Kijang', hint: 'Hewan bertanduk lari kencang di hutan' },
+  { id: 'wp-186', category: 'Hewan & Alam', wordA: 'Flamingo', wordB: 'Bangau', hint: 'Burung kaki panjang berdiri satu kaki' },
+  { id: 'wp-187', category: 'Hewan & Alam', wordA: 'Panda', wordB: 'Koala', hint: 'Hewan berbulu imut pemakan daun/bambu' },
+  { id: 'wp-188', category: 'Hewan & Alam', wordA: 'Banjir', wordB: 'Longsor', hint: 'Bencana alam merusak pemukiman' },
+  { id: 'wp-189', category: 'Hewan & Alam', wordA: 'Tebing', wordB: 'Jurang', hint: 'Topografi alam yang curam dan terjal' },
+  { id: 'wp-190', category: 'Hewan & Alam', wordA: 'Meteor', wordB: 'Komet', hint: 'Benda langit melintas berpijar' },
+  { id: 'wp-191', category: 'Hewan & Alam', wordA: 'Terumbu', wordB: 'Karang', hint: 'Ekosistem bawah laut berwarna-warni' },
 
   // ==========================================
-  // 4. Teknologi & Pop (22 Pasang - 1 Kata)
+  // 4. Teknologi & Pop (30 Pasang)
   // ==========================================
   { id: 'wp-85', category: 'Teknologi & Pop', wordA: 'Instagram', wordB: 'TikTok', hint: 'Media sosial tren anak muda' },
   { id: 'wp-86', category: 'Teknologi & Pop', wordA: 'Netflix', wordB: 'YouTube', hint: 'Platform nonton video' },
@@ -118,13 +156,22 @@ export const DEFAULT_WORD_PAIRS: WordPair[] = [
   { id: 'wp-100', category: 'Teknologi & Pop', wordA: 'Anime', wordB: 'Kartun', hint: 'Film animasi bergambar' },
   { id: 'wp-101', category: 'Teknologi & Pop', wordA: 'Twitter', wordB: 'Threads', hint: 'Media sosial cuitan teks' },
   { id: 'wp-102', category: 'Teknologi & Pop', wordA: 'Kamera', wordB: 'Webcam', hint: 'Perekam gambar dan video' },
-  { id: 'wp-103', category: 'Teknologi & Pop', wordA: 'Televisi', wordB: 'Bioskop', hint: 'Layar tontonan hiburan video' },
-  { id: 'wp-104', category: 'Teknologi & Pop', wordA: 'Komputer', wordB: 'Laptop', hint: 'Perangkat kerja dan komputasi' },
+  { id: 'wp-103', category: 'Teknologi & Pop', wordA: 'Proyektor', wordB: 'Televisi', hint: 'Layar tampilan gambar dan video' },
+  { id: 'wp-104', category: 'Teknologi & Pop', wordA: 'Desktop', wordB: 'Laptop', hint: 'Perangkat komputasi kerja pribadi' },
   { id: 'wp-105', category: 'Teknologi & Pop', wordA: 'Flashdisk', wordB: 'Memori', hint: 'Penyimpan file data portabel' },
   { id: 'wp-106', category: 'Teknologi & Pop', wordA: 'Speaker', wordB: 'Headset', hint: 'Alat pengeras atau pemutar suara' },
+  // Tambahan Teknologi & Pop
+  { id: 'wp-192', category: 'Teknologi & Pop', wordA: 'Zoom', wordB: 'Google Meet', hint: 'Aplikasi video call rapat online' },
+  { id: 'wp-193', category: 'Teknologi & Pop', wordA: 'Google', wordB: 'Bing', hint: 'Mesin pencari informasi di internet' },
+  { id: 'wp-194', category: 'Teknologi & Pop', wordA: 'Discord', wordB: 'Slack', hint: 'Aplikasi chat komunitas atau tim' },
+  { id: 'wp-195', category: 'Teknologi & Pop', wordA: 'Grab', wordB: 'Gojek', hint: 'Aplikasi transportasi dan ojek online' },
+  { id: 'wp-196', category: 'Teknologi & Pop', wordA: 'Reels', wordB: 'Shorts', hint: 'Konten video pendek di media sosial' },
+  { id: 'wp-197', category: 'Teknologi & Pop', wordA: 'VPN', wordB: 'Proxy', hint: 'Alat privasi dan keamanan internet' },
+  { id: 'wp-198', category: 'Teknologi & Pop', wordA: 'BTS', wordB: 'BLACKPINK', hint: 'Grup K-Pop paling populer dunia' },
+  { id: 'wp-199', category: 'Teknologi & Pop', wordA: 'Harry Potter', wordB: 'Hermione', hint: 'Karakter penyihir sekolah Hogwarts' },
 
   // ==========================================
-  // 5. Profesi & Transportasi (20 Pasang - 1 Kata)
+  // 5. Profesi & Transportasi (28 Pasang)
   // ==========================================
   { id: 'wp-107', category: 'Profesi & Transportasi', wordA: 'Dokter', wordB: 'Perawat', hint: 'Tenaga medis penyembuh' },
   { id: 'wp-108', category: 'Profesi & Transportasi', wordA: 'Polisi', wordB: 'Satpam', hint: 'Penjaga tertib dan aman' },
@@ -146,16 +193,25 @@ export const DEFAULT_WORD_PAIRS: WordPair[] = [
   { id: 'wp-124', category: 'Profesi & Transportasi', wordA: 'Petani', wordB: 'Nelayan', hint: 'Penyedia pangan beras dan ikan' },
   { id: 'wp-125', category: 'Profesi & Transportasi', wordA: 'Arsitek', wordB: 'Desainer', hint: 'Perancang rupa dan tata ruang' },
   { id: 'wp-126', category: 'Profesi & Transportasi', wordA: 'Aktor', wordB: 'Selebgram', hint: 'Tokoh terkenal layar hiburan' },
+  // Tambahan Profesi & Transportasi
+  { id: 'wp-200', category: 'Profesi & Transportasi', wordA: 'Psikolog', wordB: 'Psikiater', hint: 'Tenaga ahli kesehatan jiwa dan mental' },
+  { id: 'wp-201', category: 'Profesi & Transportasi', wordA: 'Notaris', wordB: 'Pengacara', hint: 'Profesi hukum dan dokumen resmi' },
+  { id: 'wp-202', category: 'Profesi & Transportasi', wordA: 'Montir', wordB: 'Teknisi', hint: 'Ahli perbaikan mesin dan peralatan' },
+  { id: 'wp-203', category: 'Profesi & Transportasi', wordA: 'Penulis', wordB: 'Jurnalis', hint: 'Profesi merangkai kata dan berita' },
+  { id: 'wp-204', category: 'Profesi & Transportasi', wordA: 'Sutradara', wordB: 'Produser', hint: 'Orang di balik layar produksi film' },
+  { id: 'wp-205', category: 'Profesi & Transportasi', wordA: 'MRT', wordB: 'LRT', hint: 'Kereta listrik cepat perkotaan' },
+  { id: 'wp-206', category: 'Profesi & Transportasi', wordA: 'Skuter', wordB: 'Vespa', hint: 'Motor roda dua bertampilan retro' },
+  { id: 'wp-207', category: 'Profesi & Transportasi', wordA: 'Apoteker', wordB: 'Bidan', hint: 'Tenaga medis spesialis tertentu' },
 
   // ==========================================
-  // 6. Artis & Superhero (30 Pasang - 1 Kata Familiar)
+  // 6. Artis & Superhero (34 Pasang)
   // ==========================================
   { id: 'wp-127', category: 'Artis & Superhero', wordA: 'Batman', wordB: 'Superman', hint: 'Pahlawan legendaris DC Comics' },
   { id: 'wp-128', category: 'Artis & Superhero', wordA: 'Spiderman', wordB: 'Deadpool', hint: 'Pahlawan lincah berkostum merah' },
   { id: 'wp-129', category: 'Artis & Superhero', wordA: 'Thor', wordB: 'Loki', hint: 'Karakter bersaudara dari Asgard' },
-  { id: 'wp-130', category: 'Artis & Superhero', wordA: 'Ironman', wordB: 'Batman', hint: 'Miliarder jenius berzirah canggih' },
+  { id: 'wp-130', category: 'Artis & Superhero', wordA: 'Ironman', wordB: 'Cyborg', hint: 'Pahlawan manusia setengah mesin berteknologi' },
   { id: 'wp-131', category: 'Artis & Superhero', wordA: 'Hulk', wordB: 'Thanos', hint: 'Raksasa berdaya fisik dahsyat' },
-  { id: 'wp-132', category: 'Artis & Superhero', wordA: 'Wolverine', wordB: 'Deadpool', hint: 'Mutan bermata pisau atau regenerasi cepat' },
+  { id: 'wp-132', category: 'Artis & Superhero', wordA: 'Wolverine', wordB: 'Sabretooth', hint: 'Mutan kuat bercakar tajam penyembuh cepat' },
   { id: 'wp-133', category: 'Artis & Superhero', wordA: 'Flash', wordB: 'Sonic', hint: 'Karakter pahlawan berkecepatan kilat' },
   { id: 'wp-134', category: 'Artis & Superhero', wordA: 'Joker', wordB: 'Thanos', hint: 'Karakter penjahat paling ikonik' },
   { id: 'wp-135', category: 'Artis & Superhero', wordA: 'Venom', wordB: 'Spiderman', hint: 'Karakter jagoan laba-laba atau simbiot' },
@@ -180,6 +236,43 @@ export const DEFAULT_WORD_PAIRS: WordPair[] = [
   { id: 'wp-154', category: 'Artis & Superhero', wordA: 'Barbie', wordB: 'Ken', hint: 'Karakter boneka ikonik dunia' },
   { id: 'wp-155', category: 'Artis & Superhero', wordA: 'Beyonce', wordB: 'Rihanna', hint: 'Bintang diva musik pop global' },
   { id: 'wp-156', category: 'Artis & Superhero', wordA: 'Nobita', wordB: 'Doraemon', hint: 'Karakter kartun sahabat sejati' },
+  // Tambahan Artis & Superhero
+  { id: 'wp-208', category: 'Artis & Superhero', wordA: 'Cinderella', wordB: 'Rapunzel', hint: 'Putri dongeng dengan kisah ajaib' },
+  { id: 'wp-209', category: 'Artis & Superhero', wordA: 'Mickey', wordB: 'Minnie', hint: 'Karakter tikus ikonik Disney' },
+  { id: 'wp-210', category: 'Artis & Superhero', wordA: 'Dilan', wordB: 'Milea', hint: 'Pasangan ikonik film romantis Indonesia' },
+  { id: 'wp-211', category: 'Artis & Superhero', wordA: 'Elsa', wordB: 'Anna', hint: 'Dua kakak beradik putri dari Frozen' },
+
+  // ==========================================
+  // 7. Olahraga (12 Pasang)
+  // ==========================================
+  { id: 'wp-212', category: 'Olahraga', wordA: 'Basket', wordB: 'Voli', hint: 'Olahraga bola tim dalam lapangan' },
+  { id: 'wp-213', category: 'Olahraga', wordA: 'Renang', wordB: 'Selam', hint: 'Olahraga di dalam air' },
+  { id: 'wp-214', category: 'Olahraga', wordA: 'Tenis', wordB: 'Badminton', hint: 'Olahraga raket kok atau bola' },
+  { id: 'wp-215', category: 'Olahraga', wordA: 'Tinju', wordB: 'Gulat', hint: 'Olahraga kontak fisik satu lawan satu' },
+  { id: 'wp-216', category: 'Olahraga', wordA: 'Golf', wordB: 'Bowling', hint: 'Olahraga bidik santai dengan bola' },
+  { id: 'wp-217', category: 'Olahraga', wordA: 'Lari', wordB: 'Jalan Cepat', hint: 'Olahraga atletik menggunakan kaki' },
+  { id: 'wp-218', category: 'Olahraga', wordA: 'Panjat Tebing', wordB: 'Rappeling', hint: 'Olahraga ekstrem di ketinggian' },
+  { id: 'wp-219', category: 'Olahraga', wordA: 'Sepatu Roda', wordB: 'Skateboard', hint: 'Olahraga meluncur di atas roda' },
+  { id: 'wp-220', category: 'Olahraga', wordA: 'Pingpong', wordB: 'Biliar', hint: 'Olahraga meja dalam ruangan' },
+  { id: 'wp-221', category: 'Olahraga', wordA: 'Futsal', wordB: 'Sepak Bola', hint: 'Olahraga tendang bola kaki tim' },
+  { id: 'wp-222', category: 'Olahraga', wordA: 'Panahan', wordB: 'Lempar Lembing', hint: 'Olahraga atletik lempar benda' },
+  { id: 'wp-223', category: 'Olahraga', wordA: 'Surfing', wordB: 'Wakeboard', hint: 'Olahraga meluncur di atas air' },
+
+  // ==========================================
+  // 8. Tempat & Lokasi (12 Pasang)
+  // ==========================================
+  { id: 'wp-224', category: 'Tempat & Lokasi', wordA: 'Mal', wordB: 'Pasar', hint: 'Tempat berbelanja berbagai kebutuhan' },
+  { id: 'wp-225', category: 'Tempat & Lokasi', wordA: 'Museum', wordB: 'Galeri', hint: 'Tempat koleksi dan pameran seni sejarah' },
+  { id: 'wp-226', category: 'Tempat & Lokasi', wordA: 'Masjid', wordB: 'Gereja', hint: 'Tempat beribadah umat beragama' },
+  { id: 'wp-227', category: 'Tempat & Lokasi', wordA: 'Perpustakaan', wordB: 'Toko Buku', hint: 'Tempat koleksi dan membaca buku' },
+  { id: 'wp-228', category: 'Tempat & Lokasi', wordA: 'Warung', wordB: 'Restoran', hint: 'Tempat makan dan minum' },
+  { id: 'wp-229', category: 'Tempat & Lokasi', wordA: 'Stasiun', wordB: 'Terminal', hint: 'Tempat naik dan turun kendaraan umum' },
+  { id: 'wp-230', category: 'Tempat & Lokasi', wordA: 'Bandara', wordB: 'Pelabuhan', hint: 'Tempat berangkat perjalanan jauh' },
+  { id: 'wp-231', category: 'Tempat & Lokasi', wordA: 'Kolam Renang', wordB: 'Pantai', hint: 'Tempat berenang dan bermain air' },
+  { id: 'wp-232', category: 'Tempat & Lokasi', wordA: 'Kebun Binatang', wordB: 'Sirkus', hint: 'Tempat hiburan dengan atraksi hewan' },
+  { id: 'wp-233', category: 'Tempat & Lokasi', wordA: 'Rumah Sakit', wordB: 'Klinik', hint: 'Tempat pengobatan dan perawatan kesehatan' },
+  { id: 'wp-234', category: 'Tempat & Lokasi', wordA: 'Hotel', wordB: 'Penginapan', hint: 'Tempat istirahat menginap sementara' },
+  { id: 'wp-235', category: 'Tempat & Lokasi', wordA: 'Sekolah', wordB: 'Kampus', hint: 'Tempat belajar dan menuntut ilmu' },
 ];
 
 export const CATEGORIES = [
@@ -189,6 +282,8 @@ export const CATEGORIES = [
   'Teknologi & Pop',
   'Profesi & Transportasi',
   'Artis & Superhero',
+  'Olahraga',
+  'Tempat & Lokasi',
 ] as const;
 
 export const FAMOUS_PRESET_NAMES = [
