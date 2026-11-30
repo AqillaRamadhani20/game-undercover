@@ -53,6 +53,7 @@ export function savePlayerProfiles(profiles: PlayerProfile[]): void {
     localStorage.setItem(PLAYERS_KEY, JSON.stringify(profiles));
   } catch (err) {
     console.error('Failed to save players to localStorage', err);
+    if (typeof window !== 'undefined') window.alert('Data pemain belum dapat disimpan di perangkat. Periksa ruang penyimpanan atau pengaturan browser, lalu coba lagi.');
   }
 }
 

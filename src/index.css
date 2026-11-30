@@ -166,3 +166,32 @@ button:focus-visible, input:focus-visible { outline: 3px solid #5eead4; outline-
 .player-roster-row img { object-fit: cover; }
 .player-roster-row .text-xs { font-size: 13px; }
 .player-roster-row button { min-width: 32px; min-height: 36px; display: inline-flex; align-items: center; justify-content: center; }
+/* Compact standings: eight players fit on a typical phone screen. */
+.ranking-intro { min-height: 58px; padding: 9px 12px; gap: 10px; border-radius: 14px; }
+.ranking-intro-icon { width: 36px; height: 36px; border-radius: 10px; }
+.ranking-intro h3 { font-size: 17px; margin: 1px 0; }
+.ranking-intro p { font-size: 11px; }
+.ranking-intro .ranking-eyebrow { font-size: 9px; }
+.ranking-meta { margin: 8px 2px 5px; }
+.ranking-empty-note { padding: 5px 9px; margin-bottom: 5px; font-size: 11px; }
+.ranking-list { gap: 3px; }
+.ranking-row { min-height: 42px; padding: 3px 8px; gap: 8px; border-radius: 10px; }
+.ranking-avatar { width: 34px; height: 34px; flex-basis: 34px; font-size: 14px; }
+.ranking-name { display: flex; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; }
+.ranking-player { overflow: hidden; }
+.ranking-detail { margin-top: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 10px; }
+.ranking-score strong { font-size: 17px; }
+.ranking-score span { margin-top: 0; font-size: 9px; }
+.ranking-score small { margin-top: 0; font-size: 9px; }
+.ranking-reset { min-height: 36px; margin-top: 7px; }
+[role="dialog"]:has(.ranking-board) { max-height: 96dvh; }
+[role="dialog"]:has(.ranking-board) > div:first-child { padding: 8px 16px; }
+[role="dialog"]:has(.ranking-board) > div:last-child { padding: 10px 14px; }
+@media (max-height: 650px) {
+  .ranking-intro { min-height: 44px; padding: 5px 9px; }
+  .ranking-intro-icon { width: 30px; height: 30px; }
+  .ranking-intro p:not(.ranking-eyebrow) { display: none; }
+  .ranking-row { min-height: 36px; padding: 2px 7px; }
+  .ranking-avatar { width: 30px; height: 30px; flex-basis: 30px; }
+  .ranking-meta { margin: 5px 2px 3px; }
+}

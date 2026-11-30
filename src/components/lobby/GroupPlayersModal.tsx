@@ -300,7 +300,7 @@ export const GroupPlayersModal: React.FC<GroupPlayersModalProps> = ({
             className="w-full py-2.5 px-3 rounded-xl border border-rose-500/40 bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 font-bold text-xs flex items-center justify-center gap-2 btn-tactile font-heading shadow-xs"
           >
             <RotateCcw className="w-3.5 h-3.5" />
-            Reset Semua Pemain (Hapus Semua Nama)
+            Reset Semua Pemain (Hapus Nama & Foto)
           </button>
         </div>
       </div>
